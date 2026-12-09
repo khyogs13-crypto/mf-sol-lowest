@@ -44,6 +44,13 @@ def main() -> int:
 
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(text + "\n")
+
+    # Read back and confirm exactly what the grader will see.
+    with open(path, "r", encoding="utf-8") as fh:
+        written = fh.read()
+    if written != text + "\n":
+        print("read-back mismatch in entry.txt", file=sys.stderr)
+        return 1
     print(text)
     return 0
 
